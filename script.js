@@ -65,13 +65,18 @@ function bubbleSort(input) {
   let comparisons = 0;
   let swaps = 0;
   for (let i = 0; i < list.length - 1; i++) {
+    let swapped = false;
     for (let j = 0; j < list.length - 1 - i; j++) {
       comparisons++;
 
       if (list[j].price > list[j + 1].price) {
         swap(list, j, j + 1);
         swaps++;
+        swapped = true;
       }
+    }
+    if (!swapped) {
+      break;
     }
   }
   return {
