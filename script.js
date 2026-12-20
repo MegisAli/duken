@@ -50,6 +50,8 @@ const logBody = document.querySelector("#log");
 const toast = document.querySelector("#toast");
 const bench = document.querySelector("#bench");
 const benchOut = document.querySelector("#bench-out");
+const compare = document.querySelector("#compare");
+const compareOut = document.querySelector("#compare-out");
 
 // ===== Способы сортировки: заполним по шагам =====
 const METHOD_NAMES = {
@@ -184,6 +186,20 @@ function sortByCategory(input) {
 
 SORTERS.category = sortByCategory;
 
+function dataKinds() {
+  const random = makeProducts(200, 3);
+
+  const ordered = [...random].sort((a, b) => a.price - b.price);
+
+  const reversed = [...ordered].reverse();
+
+  return [
+    { name: "случайные", list: random },
+    { name: "по порядку", list: ordered },
+    { name: "наоборот", list: reversed },
+  ];
+}
+
 // ===== Вывод: витрина, строка замера, сообщение — готово =====
 function formatPrice(price) {
   return `${price} ₸`;
@@ -295,6 +311,37 @@ bench.addEventListener("click", () => {
   });
 
   benchOut.textContent = parts.join("\n");
+});
+
+compare.addEventListener("click", () => {
+  console.log("нажали «Сравнить все»");
+
+  const kinds = dataKinds();
+  const methodsToCompare = ["insertion", "selection", "bubble"];
+  const parts = [];
+
+  kinds.forEach((kind) => {
+    let best = null;
+
+    methodsToCompare.forEach((method) => {
+      const res = SORTERS[method](kind.list);
+
+      showResult(method, kind.name, res);
+
+      const work = res.comparisons + res.swaps;
+
+      if (best === null || work < best.work) {
+        best = {
+          method: method,
+          work: work,
+        };
+      }
+    });
+
+    parts.push(`${kind.name} — ${METHOD_NAMES[best.method]}`);
+  });
+
+  compareOut.textContent = `Меньше работы: ${parts.join(", ")}`;
 });
 
 // ===== Запуск =====
