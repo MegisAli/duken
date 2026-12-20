@@ -48,6 +48,8 @@ const resultEl = document.querySelector("#result");
 const rowsEl = document.querySelector("#rows");
 const logBody = document.querySelector("#log");
 const toast = document.querySelector("#toast");
+const bench = document.querySelector("#bench");
+const benchOut = document.querySelector("#bench-out");
 
 // ===== Способы сортировки: заполним по шагам =====
 const METHOD_NAMES = {
@@ -57,6 +59,7 @@ const METHOD_NAMES = {
   builtin: "Встроенный sort",
 };
 const SORTERS = {};
+const ORDER = ["bubble", "selection", "insertion", "builtin"];
 
 // ===== Сортировка пузырьком =====
 function bubbleSort(input) {
@@ -276,6 +279,22 @@ document.querySelector("#reset").addEventListener("click", () => {
   state.list = [...PRODUCTS];
   resultEl.textContent = "Исходный порядок";
   render();
+});
+
+bench.addEventListener("click", () => {
+  console.log("нажали «1000 случайных»");
+
+  const big = makeProducts(1000, 7);
+  const parts = [];
+
+  ORDER.forEach((method) => {
+    const res = SORTERS[method](big);
+
+    showResult(method, "1000 случайных", res);
+    parts.push(resultEl.textContent);
+  });
+
+  benchOut.textContent = parts.join("\n");
 });
 
 // ===== Запуск =====
