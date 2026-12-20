@@ -58,6 +58,32 @@ const METHOD_NAMES = {
 };
 const SORTERS = {};
 
+// ===== Сортировка пузырьком =====
+function bubbleSort(input) {
+  const list = [...input];
+
+  let comparisons = 0;
+  let swaps = 0;
+  for (let i = 0; i < list.length - 1; i++) {
+    for (let j = 0; j < list.length - 1 - i; j++) {
+      comparisons++;
+
+      if (list[j].price > list[j + 1].price) {
+        swap(list, j, j + 1);
+        swaps++;
+      }
+    }
+  }
+  return {
+    list: list,
+    comparisons: comparisons,
+    swaps: swaps,
+  };
+}
+
+// Подключаем сортировку
+SORTERS.bubble = bubbleSort;
+
 // ===== Вывод: витрина, строка замера, сообщение — готово =====
 function formatPrice(price) {
   return `${price} ₸`;
