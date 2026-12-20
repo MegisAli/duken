@@ -115,6 +115,34 @@ function selectionSort(input) {
 }
 
 SORTERS.selection = selectionSort;
+function insertionSort(input) {
+  const list = [...input];
+  let comparisons = 0;
+  let swaps = 0;
+  for (let i = 1; i < list.length; i++) {
+    const current = list[i];
+    let j = i - 1;
+    while (j >= 0) {
+      comparisons++;
+
+      if (list[j].price > current.price) {
+        list[j + 1] = list[j];
+        swaps++;
+        j--;
+      } else {
+        break;
+      }
+    }
+    list[j + 1] = current;
+  }
+  return {
+    list: list,
+    comparisons: comparisons,
+    swaps: swaps,
+  };
+}
+
+SORTERS.insertion = insertionSort;
 
 // ===== Вывод: витрина, строка замера, сообщение — готово =====
 function formatPrice(price) {
