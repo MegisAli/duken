@@ -143,6 +143,21 @@ function insertionSort(input) {
 }
 
 SORTERS.insertion = insertionSort;
+function builtinSort(input) {
+  const list = [...input];
+  let comparisons = 0;
+  list.sort((a, b) => {
+    comparisons++;
+    return a.price - b.price;
+  });
+  return {
+    list: list,
+    comparisons: comparisons,
+    swaps: null,
+  };
+}
+
+SORTERS.builtin = builtinSort;
 
 // ===== Вывод: витрина, строка замера, сообщение — готово =====
 function formatPrice(price) {
@@ -194,7 +209,7 @@ document.querySelector("#reverse").addEventListener("click", () => {
 });
 
 function showResult(method, label, res) {
-  const swaps = res.swaps === undefined ? "—" : res.swaps;
+  const swaps = res.swaps === null ? "—" : res.swaps;
   resultEl.textContent =
     `${METHOD_NAMES[method]}: сравнений ` + `${res.comparisons} · перестановок ${swaps}`;
   logBody.append(makeRow([METHOD_NAMES[method], label, res.comparisons, swaps]));
