@@ -158,6 +158,28 @@ function builtinSort(input) {
 }
 
 SORTERS.builtin = builtinSort;
+function sortByCategory(input) {
+  const list = [...input];
+  let comparisons = 0;
+
+  list.sort((a, b) => {
+    comparisons++;
+    const categoryCompare = a.category.localeCompare(b.category);
+
+    if (categoryCompare !== 0) {
+      return categoryCompare;
+    }
+
+    return a.price - b.price;
+  });
+  return {
+    list: list,
+    comparisons: comparisons,
+    swaps: null,
+  };
+}
+
+SORTERS.category = sortByCategory;
 
 // ===== Вывод: витрина, строка замера, сообщение — готово =====
 function formatPrice(price) {
