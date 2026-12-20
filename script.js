@@ -1,0 +1,160 @@
+console.log("script.js подключен");
+
+// ===== Данные: 12 товаров витрины — готовы =====
+// цена — в тенге
+const PRODUCTS = [
+  { id: 1, name: "Тетрадь", category: "Канцелярия", price: 450 },
+  { id: 2, name: "Сок", category: "Напитки", price: 690 },
+  { id: 3, name: "Шоколад", category: "Сладости", price: 820 },
+  { id: 4, name: "Ручка", category: "Канцелярия", price: 250 },
+  { id: 5, name: "Вода", category: "Напитки", price: 300 },
+  { id: 6, name: "Печенье", category: "Сладости", price: 540 },
+  { id: 7, name: "Пенал", category: "Канцелярия", price: 1900 },
+  { id: 8, name: "Чай", category: "Напитки", price: 1250 },
+  { id: 9, name: "Зефир", category: "Сладости", price: 760 },
+  { id: 10, name: "Маркер", category: "Канцелярия", price: 380 },
+  { id: 11, name: "Кофе", category: "Напитки", price: 2400 },
+  { id: 12, name: "Халва", category: "Сладости", price: 990 },
+];
+
+// ===== Случайные товары для замеров — готово =====
+// одно и то же число seed — одни и те же «случайные» данные
+function makeRandom(seed) {
+  let x = seed;
+  return () => {
+    x = (x * 16807) % 2147483647;
+    return x / 2147483647;
+  };
+}
+
+function makeProducts(count, seed) {
+  const random = makeRandom(seed);
+  const list = [];
+  for (let i = 1; i <= count; i++) {
+    const price = 1400 + Math.floor(random() * 600);
+    const name = `Товар ${i}`;
+    list.push({ id: i, name: name, category: "Разное", price: price });
+  }
+  return list;
+}
+
+// ===== Состояние: порядок на витрине =====
+const state = { list: [...PRODUCTS] };
+
+// ===== Элементы =====
+const statsEl = document.querySelector("#stats");
+const methods = document.querySelector("#methods");
+const resultEl = document.querySelector("#result");
+const rowsEl = document.querySelector("#rows");
+const logBody = document.querySelector("#log");
+const toast = document.querySelector("#toast");
+
+// ===== Способы сортировки: заполним по шагам =====
+const METHOD_NAMES = {
+  bubble: "Пузырьком",
+  selection: "Выбором",
+  insertion: "Вставками",
+  builtin: "Встроенный sort",
+};
+const SORTERS = {};
+
+// ===== Вывод: витрина, строка замера, сообщение — готово =====
+function formatPrice(price) {
+  return `${price} ₸`;
+}
+
+function makeRow(cells) {
+  const tr = document.createElement("tr");
+  cells.forEach((text) => {
+    const td = document.createElement("td");
+    td.textContent = text;
+    tr.append(td);
+  });
+  return tr;
+}
+
+function render() {
+  rowsEl.innerHTML = "";
+  state.list.forEach((r, i) => {
+    const cells = [i + 1, r.name, r.category, formatPrice(r.price)];
+    rowsEl.append(makeRow(cells));
+  });
+}
+
+// ===== Обмен двух товаров =====
+function swap(list, i, j) {
+  const temp = list[i];
+  list[i] = list[j];
+  list[j] = temp;
+}
+
+// ===== Наоборот =====
+document.querySelector("#reverse").addEventListener("click", () => {
+  const list = [...state.list];
+  let swaps = 0;
+
+  for (let i = 0; i < list.length / 2; i++) {
+    swap(list, i, list.length - 1 - i);
+    swaps++;
+  }
+
+  state.list = list;
+
+  resultEl.textContent = `Наоборот: перестановок ${swaps}`;
+
+  console.log(`Наоборот, перестановок: ${swaps}`);
+
+  render();
+});
+
+function showResult(method, label, res) {
+  const swaps = res.swaps === undefined ? "—" : res.swaps;
+  resultEl.textContent =
+    `${METHOD_NAMES[method]}: сравнений ` + `${res.comparisons} · перестановок ${swaps}`;
+  logBody.append(makeRow([METHOD_NAMES[method], label, res.comparisons, swaps]));
+  console.log(
+    `${METHOD_NAMES[method]} (${label}):`,
+    `сравнений ${res.comparisons}, перестановок ${swaps}`,
+  );
+}
+
+let toastTimer = 0;
+
+function showToast(text) {
+  toast.textContent = text;
+  toast.classList.add("is-visible");
+  console.log("Сообщение:", text);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("is-visible");
+  }, 2500);
+}
+
+// ===== Кнопки способов: способ — в data-sort =====
+methods.addEventListener("click", (event) => {
+  const btn = event.target.closest("[data-sort]");
+  if (btn === null) {
+    return;
+  }
+  const method = btn.dataset.sort;
+  const sorter = SORTERS[method];
+  if (sorter === undefined) {
+    showToast(`«${METHOD_NAMES[method]}» пока не написан`);
+    return;
+  }
+  const res = sorter(state.list);
+  state.list = res.list;
+  showResult(method, `${res.list.length} товаров`, res);
+  render();
+});
+
+// ===== Сбросить: исходный порядок =====
+document.querySelector("#reset").addEventListener("click", () => {
+  state.list = [...PRODUCTS];
+  resultEl.textContent = "Исходный порядок";
+  render();
+});
+
+// ===== Запуск =====
+statsEl.textContent = `Товаров: ${PRODUCTS.length}`;
+render();

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дүкен — витрина магазина</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- 1. Шапка -->
+  <header class="header">
+    <img class="logo" src="images/logo.svg" alt="" width="48" height="48">
+    <div class="brand-box">
+      <h1 class="brand">Дүкен</h1>
+      <p class="tagline">Витрина у колледжа: от дешевых к дорогим</p>
+    </div>
+    <p class="stats" id="stats">Товаров: 0</p>
+  </header>
+
+  <main class="layout">
+    <!-- 2. Сортировка: способы и порядок -->
+    <section class="panel" aria-labelledby="sort-title">
+      <h2 class="panel-title" id="sort-title">Сортировать по цене</h2>
+      <div class="methods" id="methods">
+        <button class="btn" data-sort="bubble">Пузырьком</button>
+        <button class="btn" data-sort="selection">Выбором</button>
+        <button class="btn" data-sort="insertion">Вставками</button>
+        <button class="btn" data-sort="builtin">Встроенный sort</button>
+      </div>
+      <p class="result" id="result">Исходный порядок</p>
+
+      <h3 class="sub-title">Порядок</h3>
+      <div class="toolbar">
+        <button class="btn-light" id="reset">Сбросить</button>
+        <button class="btn-light" id="reverse">Наоборот</button>
+        <button class="btn-light" id="categories">По отделам</button>
+        <button class="btn-light" id="names">По названию</button>
+      </div>
+    </section>
+
+    <!-- 3. Витрина и замеры -->
+    <section class="board" aria-labelledby="board-title">
+      <h2 class="section-title" id="board-title">Витрина</h2>
+      <div class="table-box">
+        <table class="log">
+          <thead>
+            <tr><th>№</th><th>Товар</th><th>Отдел</th>
+              <th>Цена</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">Замеры</h2>
+      <div class="toolbar">
+        <button class="btn-light" id="bench">1000 случайных</button>
+        <button class="btn-light" id="compare">Сравнить все</button>
+      </div>
+      <p class="out" id="bench-out"></p>
+      <p class="out" id="compare-out"></p>
+      <div class="table-box">
+        <table class="log">
+          <thead>
+            <tr><th>Способ</th><th>Данные</th><th>Сравнений</th>
+              <th>Перестановок</th></tr>
+          </thead>
+          <tbody id="log"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. Подвал -->
+  <footer class="footer">
+    <p class="copy">Дүкен · учебный проект · урок 47</p>
+  </footer>
+
+  <!-- 5. Сообщение -->
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+</body>
+</html>

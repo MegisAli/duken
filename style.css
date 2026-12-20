@@ -1,0 +1,290 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Rubik:wght@600;700&display=swap");
+
+/* Дүкен — стили страницы. Готовы целиком: на уроке меняем script.js.
+   Разделы идут в порядке зон страницы: 1 шапка, 2 сортировка, 3 витрина,
+   4 подвал, 5 сообщение. */
+
+/* ===== 0. Переменные: цвета, скругления, тень ===== */
+:root {
+  --color-bg: #f7f4ee;
+  --color-surface: #ffffff;
+  --color-text: #1f2a2e;
+  --color-muted: #5d6668;
+  --color-border: #e6dccb;
+  --color-dark: #3b2a12;
+  --color-accent: #8a4b0f;
+  --color-accent-soft: #f6e9d6;
+  --color-error: #b42318;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(18, 60, 56, 0.06),
+    0 6px 18px rgba(18, 60, 56, 0.08);
+}
+
+/* ===== Основа ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Rubik", Arial, sans-serif;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* hidden прячет элемент, даже если у класса есть display */
+[hidden] {
+  display: none !important;
+}
+
+/* ===== 1. Шапка ===== */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 40px 24px;
+  color: #ffffff;
+  background-color: var(--color-dark);
+  background-image: linear-gradient(90deg, rgba(59, 42, 18, 0.92),
+      rgba(59, 42, 18, 0.35)),
+    url("images/hero.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.logo {
+  flex-shrink: 0;
+}
+
+.brand-box {
+  flex: 1;
+  min-width: 200px;
+}
+
+.brand {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.tagline {
+  margin: 4px 0 0;
+  color: #efe3cf;
+}
+
+.stats {
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: rgba(15, 22, 41, 0.8);
+  font-weight: 600;
+}
+
+/* ===== Сетка: сортировка слева, витрина справа ===== */
+.layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+@media (max-width: 820px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ===== 2. Сортировка: способы, результат, порядок ===== */
+.panel {
+  padding: 20px;
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.panel-title,
+.section-title {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.field input,
+.field select {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  font-weight: 400;
+}
+
+.methods {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.result {
+  min-height: 3em;
+  margin: 0 0 20px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background-color: var(--color-accent-soft);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.sub-title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+/* ===== Кнопки ===== */
+.btn {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  color: #ffffff;
+  background-color: var(--color-accent);
+  font-weight: 600;
+}
+
+.btn:hover {
+  background-color: #6c3a0b;
+}
+
+.btn:disabled {
+  background-color: #8a9a98;
+  cursor: default;
+}
+
+.btn-light {
+  padding: 10px 16px;
+  border: 1px solid var(--color-accent);
+  border-radius: 10px;
+  color: var(--color-accent);
+  background-color: var(--color-surface);
+  font-weight: 600;
+}
+
+/* ===== 3. Витрина и замеры: таблицы ===== */
+.board {
+  min-width: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.out {
+  min-height: 1.5em;
+  margin: 0 0 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.table-box {
+  overflow-x: auto;
+  margin: 0 0 20px;
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.log {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.log th,
+.log td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.log th {
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+/* ===== 4. Подвал ===== */
+.footer {
+  padding: 24px;
+  color: #efe3cf;
+  background-color: var(--color-dark);
+}
+
+.copy {
+  max-width: 1100px;
+  margin: 0 auto;
+  font-size: 0.9rem;
+}
+
+/* ===== 5. Сообщение внизу экрана ===== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  margin: 0;
+  padding: 12px 20px;
+  border-radius: 10px;
+  color: #ffffff;
+  background-color: var(--color-dark);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transition: none;
+  }
+}
